@@ -111,7 +111,7 @@ export function FinancePage() {
           <div className="text-xl sm:text-2xl font-bold text-navy-900">₹{s.cashInHand.toLocaleString('en-IN')}</div>
         </div>
 
-        <div className="card p-4 bg-navy-900 text-white border-0">
+        <div className="rounded-xl shadow-sm p-4 bg-navy-900 text-white">
           <div className="flex items-center justify-between text-xs text-navy-200 mb-2">
             <span>My 10% Incentive</span>
             <Award className="w-4 h-4 text-amber-400" />
