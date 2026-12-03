@@ -126,7 +126,7 @@ export function EmployeesPage() {
             placeholder="Search by name, ID, email, or designation..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="input pl-9"
+            className="input !pl-10"
           />
         </div>
         <select
