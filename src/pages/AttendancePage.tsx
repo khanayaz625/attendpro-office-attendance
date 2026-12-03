@@ -33,8 +33,8 @@ export function AttendancePage() {
         body: JSON.stringify({
           employee_id: emp.id,
           date,
-          check_in: status === 'Present' ? '09:00' : null,
-          check_out: status === 'Present' ? '17:30' : null,
+          check_in: null,
+          check_out: null,
           status,
           units_count: status === 'Present' ? units : 0,
           reason: 'Quick mobile mark',

@@ -45,9 +45,6 @@ export function AttendanceHistoryPage() {
               <tr>
                 <th className="px-5 py-3">Date</th>
                 <th className="px-5 py-3">Employee</th>
-                <th className="px-5 py-3">Check In</th>
-                <th className="px-5 py-3">Check Out</th>
-                <th className="px-5 py-3">Hours</th>
                 <th className="px-5 py-3">Status</th>
               </tr>
             </thead>
@@ -56,9 +53,6 @@ export function AttendanceHistoryPage() {
                 <tr key={r.id} className="hover:bg-slate-50/70">
                   <td className="px-5 py-3 font-medium text-slate-900">{r.date}</td>
                   <td className="px-5 py-3 text-slate-700">{r.full_name}</td>
-                  <td className="px-5 py-3">{r.check_in || '—'}</td>
-                  <td className="px-5 py-3">{r.check_out || '—'}</td>
-                  <td className="px-5 py-3">{r.working_hours ? `${r.working_hours}h` : '—'}</td>
                   <td className="px-5 py-3"><Badge label={r.status} /></td>
                 </tr>
               ))}
