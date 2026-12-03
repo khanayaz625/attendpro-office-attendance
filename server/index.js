@@ -718,6 +718,56 @@ app.get('/api/payouts', requireAuth, requireRole('super_admin', 'admin'), (req, 
   res.json(payouts);
 });
 
+// ==================== OFFICE EXPENSES & 10% FEE INCENTIVE ====================
+app.get('/api/finance', requireAuth, requireRole('super_admin', 'admin'), (req, res) => {
+  const month = req.query.month || todayStr().slice(0, 7);
+  const transactions = db.prepare(`
+    SELECT * FROM office_transactions
+    WHERE date LIKE ?
+    ORDER BY date DESC, id DESC
+  `).all(`${month}%`);
+
+  const totalFeeCollected = transactions
+    .filter((t) => t.type === 'fee_collected')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const totalExpenses = transactions
+    .filter((t) => t.type === 'expense')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const cashInHand = totalFeeCollected - totalExpenses;
+  const incentive10Percent = Number((totalFeeCollected * 0.1).toFixed(2));
+
+  res.json({
+    month,
+    summary: {
+      totalFeeCollected,
+      totalExpenses,
+      cashInHand,
+      incentive10Percent,
+    },
+    transactions,
+  });
+});
+
+app.post('/api/finance', requireAuth, requireRole('super_admin', 'admin'), (req, res) => {
+  const { date, type, title, amount, notes } = req.body;
+  if (!date || !type || !title || !amount) {
+    return res.status(400).json({ error: 'Date, type, title, and amount are required' });
+  }
+  const result = db.prepare(`
+    INSERT INTO office_transactions (date, type, title, amount, notes)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(date, type, title, Number(amount), notes || '');
+
+  res.status(201).json(db.prepare('SELECT * FROM office_transactions WHERE id = ?').get(result.lastInsertRowid));
+});
+
+app.delete('/api/finance/:id', requireAuth, requireRole('super_admin', 'admin'), (req, res) => {
+  db.prepare('DELETE FROM office_transactions WHERE id = ?').run(req.params.id);
+  res.json({ success: true });
+});
+
 // ==================== FREE PHONE NOTIFICATIONS (ntfy.sh) ====================
 async function sendNtfy(topic, title, message) {
   if (!topic) throw new Error('ntfy.sh topic is not configured');

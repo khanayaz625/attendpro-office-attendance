@@ -18,6 +18,7 @@ import {
   ChevronRight,
   Clock,
   IndianRupee,
+  Wallet,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -31,6 +32,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: '/attendance', label: 'Mark Attendance', icon: CalendarCheck, roles: ['super_admin', 'admin'] },
   { to: '/payouts', label: 'Salary & Payouts', icon: IndianRupee, roles: ['super_admin', 'admin'] },
+  { to: '/finance', label: 'Expenses & Incentive', icon: Wallet, roles: ['super_admin', 'admin'] },
   { to: '/attendance-history', label: 'History', icon: History, roles: ['super_admin', 'admin', 'employee'] },
   { to: '/employees', label: 'Employees', icon: Users, roles: ['super_admin', 'admin'] },
   { to: '/settings', label: 'Settings', icon: Settings, roles: ['super_admin'] },
@@ -73,9 +75,7 @@ export function Layout() {
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-navy-800">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-              <Clock className="w-5 h-5 text-white" />
-            </div>
+            <img src="/logo.svg" alt="AttendPro" className="w-9 h-9 rounded-xl shrink-0" />
             {!collapsed && (
               <div className="truncate">
                 <div className="font-bold text-base tracking-tight">AttendPro</div>

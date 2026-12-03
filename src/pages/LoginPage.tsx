@@ -36,9 +36,7 @@ export function LoginPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-navy-900 text-white mb-4 shadow-sm">
-            <Clock className="w-6 h-6" />
-          </div>
+          <img src="/logo.svg" alt="AttendPro" className="w-14 h-14 mx-auto mb-4 rounded-2xl shadow-sm" />
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">AttendPro</h1>
           <p className="text-sm text-slate-500 mt-1">Employee & Staff Attendance Management</p>
         </div>

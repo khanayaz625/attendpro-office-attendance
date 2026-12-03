@@ -16,6 +16,7 @@ import { UsersPage } from './pages/UsersPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { PayoutsPage } from './pages/PayoutsPage';
+import { FinancePage } from './pages/FinancePage';
 
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { user, loading } = useAuth();
@@ -55,6 +56,7 @@ export default function App() {
               <Route path="/departments" element={<ProtectedRoute roles={['super_admin', 'admin']}><DepartmentsPage /></ProtectedRoute>} />
               <Route path="/attendance" element={<ProtectedRoute roles={['super_admin', 'admin']}><AttendancePage /></ProtectedRoute>} />
               <Route path="/payouts" element={<ProtectedRoute roles={['super_admin', 'admin']}><PayoutsPage /></ProtectedRoute>} />
+              <Route path="/finance" element={<ProtectedRoute roles={['super_admin', 'admin']}><FinancePage /></ProtectedRoute>} />
               <Route path="/attendance-history" element={<AttendanceHistoryPage />} />
               <Route path="/leaves" element={<LeavesPage />} />
               <Route path="/reports" element={<ProtectedRoute roles={['super_admin', 'admin']}><ReportsPage /></ProtectedRoute>} />

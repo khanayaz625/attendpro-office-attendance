@@ -1,0 +1,17 @@
+{
+  "name": "AttendPro — Office & Staff Manager",
+  "short_name": "AttendPro",
+  "description": "Attendance, Payouts, Office Expenses & 10% Fee Incentive Tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#102a43",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

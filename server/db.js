@@ -117,6 +117,16 @@ export function initSchema() {
       ntfy_topic TEXT NOT NULL DEFAULT 'attendpro-office-alerts',
       notification_enabled INTEGER NOT NULL DEFAULT 1
     );
+
+    CREATE TABLE IF NOT EXISTS office_transactions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      date TEXT NOT NULL,
+      type TEXT NOT NULL CHECK (type IN ('fee_collected', 'expense')),
+      title TEXT NOT NULL,
+      amount REAL NOT NULL,
+      notes TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now'))
+    );
   `);
 }
 
