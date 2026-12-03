@@ -30,6 +30,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, roles: ['super_admin', 'admin'] },
   { to: '/attendance', label: 'Mark Attendance', icon: CalendarCheck, roles: ['super_admin', 'admin'] },
   { to: '/payouts', label: 'Salary & Payouts', icon: IndianRupee, roles: ['super_admin', 'admin'] },
   { to: '/finance', label: 'Expenses & Incentive', icon: Wallet, roles: ['super_admin', 'admin'] },
