@@ -117,7 +117,7 @@ export function AttendancePage() {
 
                 <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                   <button
-                    onClick={() => markStatus(emp, 'Present', emp.salary_type === 'per_unit' ? 2 : 1)}
+                    onClick={() => markStatus(emp, 'Present', 1)}
                     className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-1.5 border transition-colors ${
                       isPresent
                         ? 'bg-emerald-600 text-white border-emerald-600'
